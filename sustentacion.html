@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sustentación de Prácticas · Jean Carlo Rincón Ochoa</title>
+<meta name="description" content="Sistema de Seguimiento y Alertas para la Gestión de Pólizas y Cartera — IDEXUD" />
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'ud-orange': '#F2711C',
+          'ud-orange-dark': '#C2410C',
+          'ud-orange-light': '#FDBA8C',
+          'ud-yellow': '#FBBF24',
+          'ud-gray': {
+            950: '#0B0F14',
+            900: '#12171F',
+            800: '#1C232D',
+            700: '#2A3340',
+            600: '#3E4A5A',
+            400: '#8A97A8',
+            200: '#D7DDE5',
+          },
+        },
+        fontFamily: {
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<!-- FontAwesome (CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background: #0B0F14;
+    overflow: hidden;
+  }
+
+  /* ---- Slide track ---- */
+  #slides-track {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+  }
+  .slide::-webkit-scrollbar { width: 8px; }
+  .slide::-webkit-scrollbar-thumb { background: rgba(242,113,28,0.4); border-radius: 8px; }
+
+  /* ---- Decorative blurred blobs ---- */
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* ---- Fade-in for slide content ---- */
+  .slide-inner {
+    animation: fadeUp 0.7s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Pulse glow for the demo button ---- */
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(242,113,28,0.55), 0 0 40px 6px rgba(242,113,28,0.35); }
+    50% { box-shadow: 0 0 0 18px rgba(242,113,28,0), 0 0 70px 14px rgba(242,113,28,0.55); }
+  }
+  .pulse-btn { animation: pulseGlow 2.2s ease-in-out infinite; }
+
+  /* ---- Progress bar ---- */
+  #progress-bar { transition: width 0.5s ease; }
+
+  /* ---- Placeholder image boxes ---- */
+  .img-placeholder {
+    display: flex;
+  }
+</style>
+</head>
+
+<body class="text-white antialiased">
+
+  <!-- Progress bar -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-ud-gray-800 z-50">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-ud-orange to-ud-yellow" style="width: 11.11%"></div>
+  </div>
+
+  <!-- Top badge -->
+  <div class="fixed top-5 left-6 z-40 hidden sm:flex items-center gap-2 text-ud-gray-400 text-xs tracking-widest uppercase">
+    <i class="fa-solid fa-shield-halved text-ud-orange"></i>
+    <span>IDEXUD · Universidad Distrital</span>
+  </div>
+
+  <!-- Slide counter -->
+  <div class="fixed top-5 right-6 z-40 flex items-center gap-2 text-ud-gray-200 text-sm font-medium bg-ud-gray-800/70 backdrop-blur px-3 py-1 rounded-full border border-ud-gray-700">
+    <span id="slide-current">1</span>
+    <span class="text-ud-gray-400">/</span>
+    <span id="slide-total">9</span>
+  </div>
+
+  <!-- Slides viewport -->
+  <main id="viewport" class="fixed inset-0">
+    <div id="slides-track">
+
+      <!-- ============ SLIDE 1 · PORTADA ============ -->
+      <section class="slide relative flex items-center justify-center bg-gradient-to-br from-ud-gray-950 via-ud-gray-900 to-ud-gray-950">
+        <div class="blob w-[32rem] h-[32rem] bg-ud-orange -top-40 -left-32"></div>
+        <div class="blob w-[26rem] h-[26rem] bg-ud-yellow bottom-0 right-0"></div>
+
+        <div class="slide-inner relative z-10 max-w-4xl w-full mx-auto px-8 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full border border-ud-orange/40 bg-ud-orange/10 text-ud-orange-light text-xs md:text-sm font-semibold tracking-widest uppercase">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Universidad Distrital Francisco José de Caldas
+          </div>
+
+          <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+            Sistema de <span class="text-ud-orange">Seguimiento</span> y
+            <span class="text-ud-yellow">Alertas</span> para la Gestión
+            de Pólizas y Cartera
+          </h1>
+
+          <p class="text-ud-gray-400 text-base md:text-lg mb-12">
+            Sustentación Final de Prácticas · Ingeniería de Software
+          </p>
+
+          <div class="w-24 h-1 bg-gradient-to-r from-ud-orange to-ud-yellow mx-auto mb-12 rounded-full"></div>
+
+          <div class="grid sm:grid-cols-3 gap-4 text-left">
+            <div class="bg-ud-gray-800/60 border border-ud-gray-700 rounded-2xl p-5 backdrop-blur">
+              <i class="fa-solid fa-user text-ud-orange text-xl mb-3"></i>
+              <p class="text-xs uppercase tracking-wider text-ud-gray-400 mb-1">Presentado por</p>
+              <p class="font-semibold">Jean Carlo Rincón Ochoa</p>
+            </div>
+            <div class="bg-ud-gray-800/60 border border-ud-gray-700 rounded-2xl p-5 backdrop-blur">
+              <i class="fa-solid fa-building text-ud-orange text-xl mb-3"></i>
+              <p class="text-xs uppercase tracking-wider text-ud-gray-400 mb-1">Sitio de práctica</p>
+              <p class="font-semibold">IDEXUD</p>
+            </div>
+            <div class="bg-ud-gray-800/60 border border-ud-gray-700 rounded-2xl p-5 backdrop-blur">
+              <i class="fa-solid fa-user-tie text-ud-orange text-xl mb-3"></i>
+              <p class="text-xs uppercase tracking-wider text-ud-gray-400 mb-1">Supervisores</p>
+              <p class="font-semibold text-sm">Ing. Andrés Fernando Pineda</p>
+              <p class="font-semibold text-sm">Ing. Juan Acosta</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 2 · EL PROBLEMA ============ -->
+      <section class="slide relative bg-ud-gray-950 flex items-center">
+        <div class="slide-inner w-full max-w-6xl mx-auto px-8 py-16">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-triangle-exclamation text-ud-orange text-2xl"></i>
+            <span class="text-ud-orange font-bold tracking-widest uppercase text-sm">Diapositiva 2</span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4">El Problema</h2>
+          <p class="text-ud-gray-400 text-lg mb-12 max-w-3xl">
+            Contexto real detectado en la gestión de pólizas y cartera dentro de la institución.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7 hover:border-ud-orange/50 transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-ud-orange/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-file-excel text-ud-orange text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Fragmentación en Excel</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                La información de pólizas y cartera vive dispersa en múltiples hojas de cálculo,
+                sin control de versiones ni una única fuente de verdad, lo que multiplica el
+                riesgo de errores humanos y datos desactualizados.
+              </p>
+            </div>
+
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7 hover:border-ud-orange/50 transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-ud-orange/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-eye-slash text-ud-orange text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Zona Ciega en Trazabilidad</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                No existe visibilidad histórica ni en tiempo real sobre pagos, vencimientos
+                y estados financieros, dificultando la toma de decisiones oportunas.
+              </p>
+            </div>
+
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7 hover:border-ud-orange/50 transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-ud-orange/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-shield-halved text-ud-orange text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Riesgo para la Universidad</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Pólizas vencidas o vencimientos no detectados a tiempo exponen a la institución
+                a pérdidas económicas, sanciones y contingencias legales.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 3 · LA SOLUCIÓN ============ -->
+      <section class="slide relative bg-ud-gray-950 flex items-center">
+        <div class="blob w-[24rem] h-[24rem] bg-ud-orange top-0 right-0 opacity-20"></div>
+        <div class="slide-inner relative z-10 w-full max-w-6xl mx-auto px-8 py-16">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-lightbulb text-ud-yellow text-2xl"></i>
+            <span class="text-ud-orange font-bold tracking-widest uppercase text-sm">Diapositiva 3</span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4">La Solución Propuesta</h2>
+          <p class="text-ud-gray-400 text-lg mb-12 max-w-3xl">
+            Un sistema web moderno y centralizado que reemplaza las hojas de cálculo dispersas
+            por una única plataforma con alertas tempranas automatizadas.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-gradient-to-b from-ud-gray-900 to-ud-gray-900/60 border border-ud-gray-700 rounded-2xl p-7">
+              <div class="w-12 h-12 rounded-xl bg-ud-yellow/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-database text-ud-yellow text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Centralización de Datos</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Toda la información de pólizas y cartera en una única fuente de verdad,
+                accesible y auditable desde un solo lugar.
+              </p>
+            </div>
+            <div class="bg-gradient-to-b from-ud-gray-900 to-ud-gray-900/60 border border-ud-gray-700 rounded-2xl p-7">
+              <div class="w-12 h-12 rounded-xl bg-ud-yellow/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-bell text-ud-yellow text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Alertas Tempranas</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Notificaciones automáticas antes de vencimientos críticos, eliminando
+                la dependencia de revisiones manuales.
+              </p>
+            </div>
+            <div class="bg-gradient-to-b from-ud-gray-900 to-ud-gray-900/60 border border-ud-gray-700 rounded-2xl p-7">
+              <div class="w-12 h-12 rounded-xl bg-ud-yellow/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-gauge-high text-ud-yellow text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Panel en Tiempo Real</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Dashboard unificado con indicadores claros del estado de pólizas
+                y cartera para una toma de decisiones ágil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 4 · ARQUITECTURA ============ -->
+      <section class="slide relative bg-ud-gray-950 flex items-center">
+        <div class="slide-inner w-full max-w-6xl mx-auto px-8 py-16">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-diagram-project text-ud-orange text-2xl"></i>
+            <span class="text-ud-orange font-bold tracking-widest uppercase text-sm">Diapositiva 4</span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-8">Arquitectura del Sistema</h2>
+
+          <div class="grid sm:grid-cols-3 md:grid-cols-6 gap-4 mb-10">
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-xl p-4 flex flex-col items-center gap-2 text-center">
+              <i class="fa-solid fa-bolt text-ud-orange text-2xl"></i>
+              <span class="text-sm font-semibold">FastAPI</span>
+            </div>
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-xl p-4 flex flex-col items-center gap-2 text-center">
+              <i class="fa-brands fa-react text-ud-orange text-2xl"></i>
+              <span class="text-sm font-semibold">React</span>
+            </div>
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-xl p-4 flex flex-col items-center gap-2 text-center">
+              <i class="fa-solid fa-wind text-ud-orange text-2xl"></i>
+              <span class="text-sm font-semibold">Tailwind CSS</span>
+            </div>
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-xl p-4 flex flex-col items-center gap-2 text-center">
+              <i class="fa-solid fa-database text-ud-orange text-2xl"></i>
+              <span class="text-sm font-semibold">PostgreSQL</span>
+            </div>
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-xl p-4 flex flex-col items-center gap-2 text-center">
+              <i class="fa-brands fa-docker text-ud-orange text-2xl"></i>
+              <span class="text-sm font-semibold">Docker</span>
+            </div>
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-xl p-4 flex flex-col items-center gap-2 text-center">
+              <i class="fa-solid fa-key text-ud-orange text-2xl"></i>
+              <span class="text-sm font-semibold">Keycloak SSO</span>
+            </div>
+          </div>
+
+          <!-- Placeholder: diagrama de arquitectura -->
+          <div class="relative w-full h-72 md:h-80 rounded-2xl border-2 border-dashed border-ud-gray-600 bg-ud-gray-900/60 overflow-hidden">
+            <img
+              src="arquitectura-diagrama.png"
+              alt="Diagrama de arquitectura del sistema"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="img-placeholder absolute inset-0 flex-col items-center justify-center text-ud-gray-400 gap-3">
+              <i class="fa-solid fa-diagram-project text-4xl text-ud-orange/70"></i>
+              <p class="font-medium">Coloca aquí tu diagrama de arquitectura</p>
+              <p class="text-xs">Reemplaza el archivo <code class="text-ud-yellow">arquitectura-diagrama.png</code> junto a este HTML</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 5 · EVIDENCIAS ============ -->
+      <section class="slide relative bg-ud-gray-950 flex items-center">
+        <div class="slide-inner w-full max-w-6xl mx-auto px-8 py-16">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-desktop text-ud-orange text-2xl"></i>
+            <span class="text-ud-orange font-bold tracking-widest uppercase text-sm">Diapositiva 5</span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Evidencias del Desarrollo</h2>
+          <p class="text-ud-gray-400 text-lg mb-10 max-w-3xl">
+            Capturas de pantalla del sistema en funcionamiento.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Dashboard -->
+            <div>
+              <div class="relative w-full h-56 rounded-2xl border-2 border-dashed border-ud-gray-600 bg-ud-gray-900/60 overflow-hidden mb-3">
+                <img
+                  src="captura-dashboard.png"
+                  alt="Captura del Dashboard"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-placeholder absolute inset-0 flex-col items-center justify-center text-ud-gray-400 gap-2">
+                  <i class="fa-solid fa-image text-3xl text-ud-orange/70"></i>
+                  <p class="text-xs px-4 text-center">Reemplaza <code class="text-ud-yellow">captura-dashboard.png</code></p>
+                </div>
+              </div>
+              <p class="text-center font-semibold text-ud-gray-200">Dashboard</p>
+            </div>
+
+            <!-- Pólizas -->
+            <div>
+              <div class="relative w-full h-56 rounded-2xl border-2 border-dashed border-ud-gray-600 bg-ud-gray-900/60 overflow-hidden mb-3">
+                <img
+                  src="captura-polizas.png"
+                  alt="Captura del módulo de Pólizas"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-placeholder absolute inset-0 flex-col items-center justify-center text-ud-gray-400 gap-2">
+                  <i class="fa-solid fa-image text-3xl text-ud-orange/70"></i>
+                  <p class="text-xs px-4 text-center">Reemplaza <code class="text-ud-yellow">captura-polizas.png</code></p>
+                </div>
+              </div>
+              <p class="text-center font-semibold text-ud-gray-200">Pólizas</p>
+            </div>
+
+            <!-- Cartera -->
+            <div>
+              <div class="relative w-full h-56 rounded-2xl border-2 border-dashed border-ud-gray-600 bg-ud-gray-900/60 overflow-hidden mb-3">
+                <img
+                  src="captura-cartera.png"
+                  alt="Captura del módulo de Cartera"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-placeholder absolute inset-0 flex-col items-center justify-center text-ud-gray-400 gap-2">
+                  <i class="fa-solid fa-image text-3xl text-ud-orange/70"></i>
+                  <p class="text-xs px-4 text-center">Reemplaza <code class="text-ud-yellow">captura-cartera.png</code></p>
+                </div>
+              </div>
+              <p class="text-center font-semibold text-ud-gray-200">Cartera</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 6 · DEMO EN VIVO ============ -->
+      <section class="slide relative bg-gradient-to-br from-ud-gray-950 via-ud-gray-900 to-ud-gray-950 flex items-center justify-center">
+        <div class="blob w-[30rem] h-[30rem] bg-ud-orange top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-25"></div>
+
+        <div class="slide-inner relative z-10 max-w-3xl w-full mx-auto px-8 text-center">
+          <i class="fa-solid fa-satellite-dish text-ud-yellow text-4xl mb-6"></i>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Demostración en Vivo</h2>
+          <p class="text-ud-gray-400 text-lg mb-2 max-w-xl mx-auto">
+            A continuación, veremos el sistema funcionando en tiempo real.
+          </p>
+          <p class="text-ud-gray-400 text-sm mb-12 max-w-xl mx-auto">
+            <i class="fa-solid fa-circle-info text-ud-orange mr-1"></i>
+            Asegúrate de tener el frontend en React corriendo en
+            <code class="text-ud-yellow">http://localhost:5173/</code>
+          </p>
+
+          <a
+            href="http://localhost:5173/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pulse-btn inline-flex items-center gap-4 bg-gradient-to-r from-ud-orange to-ud-orange-dark hover:from-ud-yellow hover:to-ud-orange text-white text-lg md:text-2xl font-extrabold px-10 py-6 md:px-14 md:py-8 rounded-2xl shadow-2xl transition-all duration-300 hover:scale-105"
+          >
+            <i class="fa-solid fa-rocket text-2xl md:text-3xl"></i>
+            EJECUTAR DEMOSTRACIÓN EN VIVO
+          </a>
+
+          <p class="text-ud-gray-400 text-xs mt-8">
+            Se abrirá en una nueva pestaña · <code class="text-ud-gray-200">localhost:5173</code>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 7 · ANÁLISIS SECTOR VS CAPACIDADES ============ -->
+      <section class="slide relative bg-ud-gray-950 flex items-center">
+        <div class="slide-inner w-full max-w-6xl mx-auto px-8 py-16">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-scale-balanced text-ud-orange text-2xl"></i>
+            <span class="text-ud-orange font-bold tracking-widest uppercase text-sm">Diapositiva 7</span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Análisis: Sector vs. Capacidades</h2>
+          <p class="text-ud-gray-400 text-lg mb-10 max-w-3xl">
+            Cómo la arquitectura limpia y la integración de APIs institucionales (SIEXUD)
+            respondieron a una necesidad crítica del sector público.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7">
+              <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-landmark text-ud-yellow"></i>
+                Necesidad crítica del sector público
+              </h3>
+              <ul class="space-y-3 text-ud-gray-400">
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-yellow mt-1"></i> Transparencia y trazabilidad en el manejo de recursos.</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-yellow mt-1"></i> Cumplimiento normativo y control financiero.</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-yellow mt-1"></i> Interoperabilidad con sistemas institucionales existentes.</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-yellow mt-1"></i> Continuidad del servicio pese a cambios de personal.</li>
+              </ul>
+            </div>
+
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7">
+              <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-code-branch text-ud-orange"></i>
+                Respuesta técnica de la solución
+              </h3>
+              <ul class="space-y-3 text-ud-gray-400">
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-orange mt-1"></i> Arquitectura limpia y por capas: mantenible y escalable.</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-orange mt-1"></i> Integración con la API SIEXUD como fuente oficial de datos.</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-orange mt-1"></i> Seguridad y auditoría incorporadas desde el diseño.</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-ud-orange mt-1"></i> Preparada para crecer junto con las necesidades de la universidad.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 8 · TRABAJO COLABORATIVO Y ÉTICA ============ -->
+      <section class="slide relative bg-ud-gray-950 flex items-center">
+        <div class="slide-inner w-full max-w-6xl mx-auto px-8 py-16">
+          <div class="flex items-center gap-3 mb-2">
+            <i class="fa-solid fa-people-group text-ud-orange text-2xl"></i>
+            <span class="text-ud-orange font-bold tracking-widest uppercase text-sm">Diapositiva 8</span>
+          </div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-10">Trabajo Colaborativo y Ética</h2>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7">
+              <div class="w-12 h-12 rounded-xl bg-ud-orange/10 flex items-center justify-center mb-5">
+                <i class="fa-brands fa-github text-ud-orange text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Control de Versiones</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Flujo de trabajo colaborativo con GitHub: ramas, pull requests e
+                historial de commits para trazabilidad del desarrollo.
+              </p>
+            </div>
+
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7">
+              <div class="w-12 h-12 rounded-xl bg-ud-yellow/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-scale-balanced text-ud-yellow text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Manejo Ético de la Información</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Tratamiento confidencial y responsable de datos financieros
+                sensibles de pólizas y cartera institucional.
+              </p>
+            </div>
+
+            <div class="bg-ud-gray-900 border border-ud-gray-700 rounded-2xl p-7">
+              <div class="w-12 h-12 rounded-xl bg-ud-orange/10 flex items-center justify-center mb-5">
+                <i class="fa-solid fa-key text-ud-orange text-xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Seguridad de Acceso</h3>
+              <p class="text-ud-gray-400 leading-relaxed">
+                Autenticación entre servicios mediante <code class="text-ud-yellow">X-API-Key</code>
+                y control de identidad corporativo con <span class="text-ud-orange-light">Keycloak SSO</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 9 · CIERRE ============ -->
+      <section class="slide relative bg-gradient-to-br from-ud-gray-950 via-ud-gray-900 to-ud-gray-950 flex items-center justify-center">
+        <div class="blob w-[28rem] h-[28rem] bg-ud-orange -bottom-32 -right-20"></div>
+        <div class="blob w-[22rem] h-[22rem] bg-ud-yellow -top-24 -left-24 opacity-20"></div>
+
+        <div class="slide-inner relative z-10 max-w-3xl w-full mx-auto px-8 text-center">
+          <i class="fa-solid fa-heart text-ud-orange text-3xl mb-6"></i>
+          <h2 class="text-4xl md:text-6xl font-extrabold mb-6">¡Gracias!</h2>
+          <p class="text-ud-gray-400 text-lg leading-relaxed mb-10">
+            Este proyecto convirtió un proceso manual y fragmentado en un sistema web
+            centralizado con alertas tempranas, fortaleciendo la trazabilidad financiera
+            y reduciendo el riesgo institucional en la gestión de pólizas y cartera.
+          </p>
+
+          <div class="w-24 h-1 bg-gradient-to-r from-ud-orange to-ud-yellow mx-auto mb-10 rounded-full"></div>
+
+          <p class="text-ud-gray-200 font-semibold mb-1">Jean Carlo Rincón Ochoa</p>
+          <p class="text-ud-gray-400 text-sm mb-8">IDEXUD · Universidad Distrital Francisco José de Caldas</p>
+
+          <p class="text-ud-orange-light font-medium">¿Preguntas?</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Navigation controls -->
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-4">
+    <button
+      id="prev-btn"
+      aria-label="Diapositiva anterior"
+      class="w-12 h-12 rounded-full bg-ud-gray-800/80 border border-ud-gray-700 backdrop-blur flex items-center justify-center text-white hover:bg-ud-orange hover:border-ud-orange transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-ud-gray-800/80"
+    >
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="hidden md:flex items-center gap-1.5 px-2" id="dots-container"></div>
+
+    <button
+      id="next-btn"
+      aria-label="Siguiente diapositiva"
+      class="w-12 h-12 rounded-full bg-ud-orange border border-ud-orange flex items-center justify-center text-white hover:bg-ud-orange-dark transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+    >
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const track = document.getElementById('slides-track');
+      const slides = document.querySelectorAll('.slide');
+      const totalSlides = slides.length;
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const progressBar = document.getElementById('progress-bar');
+      const currentLabel = document.getElementById('slide-current');
+      const totalLabel = document.getElementById('slide-total');
+      const dotsContainer = document.getElementById('dots-container');
+
+      totalLabel.textContent = totalSlides;
+
+      let currentIndex = 0;
+
+      // Build navigation dots
+      const dots = [];
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.setAttribute('aria-label', 'Ir a la diapositiva ' + (i + 1));
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-ud-gray-600 hover:bg-ud-orange-light transition-colors';
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+      }
+
+      function updateDots() {
+        dots.forEach((dot, i) => {
+          dot.className = i === currentIndex
+            ? 'w-6 h-2.5 rounded-full bg-ud-orange transition-all'
+            : 'w-2.5 h-2.5 rounded-full bg-ud-gray-600 hover:bg-ud-orange-light transition-colors';
+        });
+      }
+
+      function goToSlide(index) {
+        currentIndex = Math.max(0, Math.min(totalSlides - 1, index));
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        progressBar.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+        currentLabel.textContent = currentIndex + 1;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === totalSlides - 1;
+        updateDots();
+      }
+
+      function nextSlide() { goToSlide(currentIndex + 1); }
+      function prevSlide() { goToSlide(currentIndex - 1); }
+
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+        if (e.key === 'Home') goToSlide(0);
+        if (e.key === 'End') goToSlide(totalSlides - 1);
+      });
+
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
