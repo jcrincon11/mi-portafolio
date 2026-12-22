@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionReveal from './SectionReveal'
-import { projects } from '../data/projects'
+import { projects, thesis } from '../data/projects'
 
 
 /* ── Preview Modal ─────────────────────────────────────────────────── */
@@ -319,6 +319,76 @@ function ProjectCard({ project, index, onPreview }) {
   )
 }
 
+/* ── Trabajo de grado ──────────────────────────────────────────────── */
+function ThesisFeature({ onPreview }) {
+  return (
+    <SectionReveal>
+      <article
+        id="tesis"
+        className="scroll-mt-24 grid lg:grid-cols-2 rounded-2xl border border-electric/40 bg-surface-1 overflow-hidden mb-12"
+      >
+        <button
+          onClick={() => onPreview(thesis)}
+          className="relative h-64 lg:h-auto lg:min-h-full overflow-hidden bg-[#edf0f5] cursor-pointer"
+          aria-label={`Ver capturas de ${thesis.name}`}
+        >
+          <img
+            src={thesis.images[0].src}
+            alt={thesis.images[0].caption}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover object-top lg:object-contain lg:object-center"
+          />
+        </button>
+
+        <div className="p-6 md:p-8 flex flex-col">
+          <span className="self-start rounded-full bg-electric text-black text-sm font-semibold px-4 py-1.5 mb-5">
+            Proyecto de investigación de grado
+          </span>
+          <h3 className="text-2xl md:text-3xl font-bold text-white">{thesis.name}</h3>
+          <p className="text-electric text-sm mt-1 mb-4">Ingeniería de Software · {thesis.institution}</p>
+          <p className="text-white/70 text-sm italic leading-relaxed mb-4">{thesis.title}</p>
+          <p className="text-white/60 text-sm leading-relaxed mb-6">{thesis.description}</p>
+
+          <dl className="grid grid-cols-3 gap-4 mb-6">
+            {thesis.facts.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse justify-end">
+                <dt className="text-white/60 text-xs">{f.label}</dt>
+                <dd className="text-2xl font-bold text-white">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="flex flex-wrap gap-2 mb-6">
+            {thesis.tags.map((tag) => (
+              <span key={tag} className="font-mono text-xs px-2.5 py-1 rounded-md bg-surface-3 text-white/60">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 mt-auto">
+            <button
+              onClick={() => onPreview(thesis)}
+              className="px-5 py-2.5 rounded-lg bg-electric text-black text-sm font-semibold hover:bg-white transition-colors"
+            >
+              Ver capturas
+            </button>
+            <a
+              href={thesis.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 rounded-lg border border-white/20 text-sm text-white/80 hover:text-white hover:border-white/40 transition-colors"
+            >
+              Código
+            </a>
+          </div>
+          <p className="text-white/50 text-xs leading-relaxed mt-5">{thesis.note}</p>
+        </div>
+      </article>
+    </SectionReveal>
+  )
+}
+
 /* ── Section ───────────────────────────────────────────────────────── */
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null)
@@ -339,6 +409,8 @@ export default function Projects() {
               Sistemas para entidades públicas, agentes de IA y tiendas en línea. Abre cada tarjeta para verlos por dentro.
             </p>
           </SectionReveal>
+
+          <ThesisFeature onPreview={setActiveProject} />
 
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             {projects.map((project, i) => (

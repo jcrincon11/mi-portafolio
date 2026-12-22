@@ -5,6 +5,7 @@ const info = [
   { label: 'Rol',          value: 'Estudiante de Ingeniería de Software & Full Stack Developer' },
   { label: 'Universidad',  value: 'Universidad Manuela Beltrán' },
   { label: 'Semestre',     value: '7mo semestre — Ing. de Software' },
+  { label: 'Tesis',        value: 'Voto Virtual e Inmutable', href: '#tesis' },
   { label: 'Email',        value: 'jeancarlorincon08@gmail.com', href: 'mailto:jeancarlorincon08@gmail.com' },
   { label: 'Inglés',       value: 'B2' },
   { label: 'Ubicación',    value: 'Bogotá, Colombia 🇨🇴' },

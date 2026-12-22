@@ -4,6 +4,36 @@
  */
 const img = (file) => `/projects/${file}.webp`
 
+/* Trabajo de grado: va destacado encima de la cuadrícula */
+export const thesis = {
+  id: 'tesis',
+  name: 'Voto Virtual e Inmutable',
+  tagline: 'Proyecto de investigación de grado · Ingeniería de Software',
+  institution: 'Universidad Manuela Beltrán · 2026',
+  title:
+    'Sistema de información web para voto virtual e inmutable: un modelo orientado a la sostenibilidad ambiental, el escrutinio instantáneo y la ciberseguridad blindada en procesos electorales',
+  description:
+    'Investiga cómo reducir el papel y la demora del conteo manual en las elecciones colombianas. El prototipo verifica al elector con doble factor, cifra el voto en el navegador, lo registra en una cadena replicada en tres nodos y muestra el escrutinio en vivo.',
+  facts: [
+    { value: '5', label: 'microservicios' },
+    { value: '3', label: 'nodos de registro' },
+    { value: '95', label: 'pruebas documentadas' },
+  ],
+  note: 'Prototipo académico con datos ficticios. No está conectado a la Registraduría ni se usa en elecciones reales.',
+  tags: ['Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'WebAuthn / FIDO2', 'libsodium', 'WebSockets', 'Docker'],
+  accent: '#00d4ff',
+  mode: 'gallery',
+  repo: 'https://github.com/jcrincon11/voto-virtual-inmutable',
+  images: [
+    { src: img('tesis-escrutinio'), caption: 'Escrutinio en vivo por departamento (simulación, datos ficticios)' },
+    { src: img('tesis-inicio'), caption: 'Centro de mando del prototipo' },
+    { src: img('tesis-tarjeton'), caption: 'Tarjetón digital de muestra' },
+    { src: img('tesis-auditoria'), caption: 'Auditoría pública: el navegador verifica el hash y la firma de cada bloque' },
+    { src: img('tesis-kiosco'), caption: 'Kiosco de votación para iPad, antes de que el jurado abra la mesa' },
+    { src: img('tesis-arquitectura'), caption: 'Arquitectura de microservicios con modelo Zero-Trust' },
+  ],
+}
+
 export const projects = [
   {
     id: 'parqueaderos',
