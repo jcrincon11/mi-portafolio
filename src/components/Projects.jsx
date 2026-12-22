@@ -329,7 +329,7 @@ function ThesisFeature({ onPreview }) {
       >
         <button
           onClick={() => onPreview(thesis)}
-          className="relative h-64 lg:h-auto lg:min-h-full overflow-hidden bg-[#edf0f5] cursor-pointer"
+          className="relative h-64 lg:h-auto lg:min-h-full overflow-hidden bg-[#f4f9fc] cursor-pointer"
           aria-label={`Ver capturas de ${thesis.name}`}
         >
           <img

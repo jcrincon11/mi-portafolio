@@ -25,11 +25,13 @@ export const thesis = {
   mode: 'gallery',
   repo: 'https://github.com/jcrincon11/voto-virtual-inmutable',
   images: [
-    { src: img('tesis-escrutinio'), caption: 'Escrutinio en vivo por departamento (simulación, datos ficticios)' },
-    { src: img('tesis-inicio'), caption: 'Centro de mando del prototipo' },
-    { src: img('tesis-tarjeton'), caption: 'Tarjetón digital de muestra' },
-    { src: img('tesis-auditoria'), caption: 'Auditoría pública: el navegador verifica el hash y la firma de cada bloque' },
-    { src: img('tesis-kiosco'), caption: 'Kiosco de votación para iPad, antes de que el jurado abra la mesa' },
+    { src: img('tesis-resultados'), caption: 'Escrutinio en vivo por departamento (simulación, datos ficticios)' },
+    { src: img('tesis-centro-mando'), caption: 'Centro de mando del prototipo académico' },
+    { src: img('tesis-kiosco-cedula'), caption: 'Kiosco para iPad: identificación con cédula de prueba o escáner' },
+    { src: img('tesis-kiosco-tarjeton'), caption: 'Kiosco para iPad: tarjetón con candidatos ficticios' },
+    { src: img('tesis-kiosco-registrado'), caption: 'Voto registrado, con comprobante y QR para verificarlo' },
+    { src: img('tesis-auditoria-bloques'), caption: 'Auditoría pública: el navegador verifica el hash y la firma de cada bloque' },
+    { src: img('tesis-administracion'), caption: 'Panel de administración de la jornada' },
     { src: img('tesis-arquitectura'), caption: 'Arquitectura de microservicios con modelo Zero-Trust' },
   ],
 }
