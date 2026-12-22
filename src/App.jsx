@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
+import Courses from './components/Courses'
 import Projects from './components/Projects'
 import Blog from './components/Blog'
 import Footer from './components/Footer'
@@ -19,6 +20,7 @@ export default function App() {
         <About />
         <Experience />
         <Projects />
+        <Courses />
         <Blog />
       </main>
       <Footer />

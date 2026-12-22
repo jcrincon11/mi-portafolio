@@ -29,3 +29,6 @@ Thumbs.db
 
 # Claude dev config (no va al repo)
 .claude/
+
+# Hojas de vida y constancias: tienen cedula y direccion, y este repositorio es publico
+*.pdf

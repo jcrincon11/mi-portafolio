@@ -1,64 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SectionReveal from './SectionReveal'
+import { projects } from '../data/projects'
 
-const projects = [
-  {
-    id: 'nivora',
-    name: 'NIVORA',
-    tagline: 'Plataforma de gestión empresarial',
-    description:
-      'Sistema integral para la gestión de operaciones empresariales. Módulos de inventario, facturación, reportes y panel de control en tiempo real.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
-    accent: '#00d4ff',
-    status: 'En desarrollo',
-    href: 'https://nivora-store.netlify.app/',
-    previewLines: [
-      { w: '60%', c: '#00d4ff33' },
-      { w: '40%', c: '#ffffff18' },
-      { w: '80%', c: '#ffffff10' },
-      { w: '55%', c: '#ffffff10' },
-    ],
-  },
-  {
-    id: 'idexud',
-    name: 'IDEXUD',
-    tagline: 'Sistema de índices universitarios',
-    description:
-      'Aplicación para el seguimiento y análisis de indicadores académicos universitarios. Visualizaciones interactivas y exportación de reportes.',
-    tags: ['React', 'Python', 'FastAPI', 'Chart.js'],
-    accent: '#7c3aed',
-    status: 'Producción',
-    href: 'https://idexud-polizas.netlify.app/',
-    previewLines: [
-      { w: '70%', c: '#7c3aed33' },
-      { w: '50%', c: '#ffffff18' },
-      { w: '85%', c: '#ffffff10' },
-      { w: '45%', c: '#ffffff10' },
-    ],
-  },
-  {
-    id: 'attle',
-    name: 'Attle International Group',
-    tagline: 'Sitio web corporativo · Sector deportivo',
-    description:
-      'Landing corporativa para Attle International Group SAS, empresa especializada en insumos y equipamiento deportivo. Incluye cotizador online, catálogo de productos y formulario de contacto.',
-    tags: ['React', 'Tailwind CSS', 'Netlify', 'Vite'],
-    accent: '#f97316',
-    status: 'Producción',
-    href: 'https://attle-int-sas.netlify.app/#cotizar',
-    previewLines: [
-      { w: '65%', c: '#f9731633' },
-      { w: '45%', c: '#ffffff18' },
-      { w: '75%', c: '#ffffff10' },
-      { w: '50%', c: '#ffffff10' },
-    ],
-  },
-]
 
 /* ── Preview Modal ─────────────────────────────────────────────────── */
 function PreviewModal({ project, onClose }) {
   const [iframeLoaded, setIframeLoaded] = useState(false)
+  const [shot, setShot] = useState(0)
+  const isLive = project.mode === 'live'
+  const count = project.images.length
+
+  /* ESC cierra; las flechas cambian de captura */
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (isLive || count < 2) return
+      if (e.key === 'ArrowRight') setShot((i) => (i + 1) % count)
+      if (e.key === 'ArrowLeft') setShot((i) => (i - 1 + count) % count)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isLive, count, onClose])
 
   return (
     <motion.div
@@ -69,6 +32,9 @@ function PreviewModal({ project, onClose }) {
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
       style={{ background: 'rgba(0,0,0,0.88)', backdropFilter: 'blur(10px)' }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Vista previa de ${project.name}`}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 24 }}
@@ -108,6 +74,7 @@ function PreviewModal({ project, onClose }) {
           {/* URL pill */}
           <div className="flex-1 mx-3">
             <div className="flex items-center gap-2 bg-black/40 rounded-lg px-3 py-1.5 border border-white/8 max-w-lg mx-auto">
+              {isLive && (
               <svg
                 className="w-3.5 h-3.5 text-green-400 shrink-0"
                 fill="none"
@@ -117,7 +84,8 @@ function PreviewModal({ project, onClose }) {
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              <span className="font-mono text-xs text-white/45 truncate">{project.href}</span>
+              )}
+              <span className="font-mono text-xs text-white/45 truncate">{isLive ? project.href : project.images[shot].caption}</span>
             </div>
           </div>
 
@@ -129,6 +97,7 @@ function PreviewModal({ project, onClose }) {
             >
               {project.name}
             </span>
+            {project.href && (
             <a
               href={project.href}
               target="_blank"
@@ -140,10 +109,12 @@ function PreviewModal({ project, onClose }) {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
+            )}
           </div>
         </div>
 
-        {/* iframe */}
+        {/* Sitio en vivo o capturas */}
+        {isLive ? (
         <div className="relative flex-1 bg-white overflow-hidden">
           {!iframeLoaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d0d0f] z-10 gap-4">
@@ -167,12 +138,42 @@ function PreviewModal({ project, onClose }) {
             allow="fullscreen"
           />
         </div>
+        ) : (
+          <div className="relative flex-1 min-h-0 bg-surface flex items-center justify-center">
+            <img
+              src={project.images[shot].src}
+              alt={project.images[shot].caption}
+              className="max-w-full max-h-full object-contain"
+            />
+            {count > 1 && (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-black/80 border border-white/10 px-2 py-1">
+                <button
+                  onClick={() => setShot((shot - 1 + count) % count)}
+                  className="w-10 h-10 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                  aria-label="Captura anterior"
+                >
+                  ←
+                </button>
+                <span className="font-mono text-xs text-white/70 px-1">
+                  {shot + 1} / {count}
+                </span>
+                <button
+                  onClick={() => setShot((shot + 1) % count)}
+                  className="w-10 h-10 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                  aria-label="Captura siguiente"
+                >
+                  →
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </motion.div>
     </motion.div>
   )
 }
 
-/* ── Static Thumbnail placeholder ──────────────────────────────────── */
+/* ── Thumbnail ──────────────────────────────────── */
 function ProjectThumbnail({ project, onClick }) {
   return (
     <button
@@ -181,40 +182,12 @@ function ProjectThumbnail({ project, onClick }) {
       style={{ height: 180 }}
       aria-label={`Abrir preview de ${project.name}`}
     >
-      {/* Faux browser window */}
-      <div className="absolute inset-0 flex flex-col" style={{ background: '#18181b' }}>
-        {/* Mini chrome bar */}
-        <div className="flex items-center gap-1.5 px-3 py-2 shrink-0 border-b border-white/5">
-          <div className="w-2 h-2 rounded-full bg-red-500/60" />
-          <div className="w-2 h-2 rounded-full bg-yellow-500/40" />
-          <div className="w-2 h-2 rounded-full bg-green-500/40" />
-          <div
-            className="flex-1 mx-2 h-3 rounded-sm"
-            style={{ background: 'rgba(255,255,255,0.06)' }}
-          />
-        </div>
-
-        {/* Fake content skeleton */}
-        <div className="flex-1 p-4 flex flex-col gap-3">
-          {/* Nav row */}
-          <div className="flex gap-2">
-            <div className="h-3 w-16 rounded-sm" style={{ background: `${project.accent}30` }} />
-            <div className="h-3 w-10 rounded-sm" style={{ background: 'rgba(255,255,255,0.08)' }} />
-            <div className="h-3 w-10 rounded-sm" style={{ background: 'rgba(255,255,255,0.08)' }} />
-            <div className="h-3 w-10 rounded-sm ml-auto" style={{ background: `${project.accent}25` }} />
-          </div>
-          {/* Hero block */}
-          <div className="flex-1 rounded-md flex flex-col gap-2 pt-1">
-            <div className="h-4 rounded-sm" style={{ width: project.previewLines[0].w, background: project.previewLines[0].c }} />
-            <div className="h-3 rounded-sm" style={{ width: project.previewLines[1].w, background: project.previewLines[1].c }} />
-            <div className="h-3 rounded-sm" style={{ width: project.previewLines[2].w, background: project.previewLines[2].c }} />
-            <div className="flex gap-2 mt-1">
-              <div className="h-6 w-20 rounded-sm" style={{ background: `${project.accent}40` }} />
-              <div className="h-6 w-16 rounded-sm" style={{ background: 'rgba(255,255,255,0.08)' }} />
-            </div>
-          </div>
-        </div>
-      </div>
+      <img
+        src={project.images[0].src}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-top"
+      />
 
       {/* Hover overlay */}
       <div
@@ -229,7 +202,7 @@ function ProjectThumbnail({ project, onClick }) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
           </svg>
-          Interactuar
+          {project.mode === 'live' ? 'Interactuar' : 'Ver capturas'}
         </div>
       </div>
 
@@ -314,8 +287,9 @@ function ProjectCard({ project, index, onPreview }) {
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              Vista previa
+              {project.mode === 'live' ? 'Vista previa' : 'Ver capturas'}
             </button>
+            {project.href && (
             <a
               href={project.href}
               target="_blank"
@@ -327,6 +301,17 @@ function ProjectCard({ project, index, onPreview }) {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
             </a>
+            )}
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2 rounded-lg border border-white/8 text-sm text-white/40 hover:text-white hover:border-white/20 transition-all duration-200"
+              >
+                Código
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -351,7 +336,7 @@ export default function Projects() {
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Proyectos destacados</h2>
             <p className="text-white/40 max-w-xl mb-12">
-              Aplicaciones en producción. Haz clic en la tarjeta para interactuar directamente.
+              Sistemas para entidades públicas, agentes de IA y tiendas en línea. Abre cada tarjeta para verlos por dentro.
             </p>
           </SectionReveal>
 

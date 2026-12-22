@@ -2,11 +2,12 @@ import SectionReveal from './SectionReveal'
 
 const info = [
   { label: 'Nombre',       value: 'Jean Carlo Rincón Ochoa' },
-  { label: 'Rol',          value: 'Ingeniero de Software & Full Stack Developer' },
+  { label: 'Rol',          value: 'Estudiante de Ingeniería de Software & Full Stack Developer' },
   { label: 'Universidad',  value: 'Universidad Manuela Beltrán' },
-  { label: 'Semestre',     value: '8vo semestre — Ing. de Software' },
+  { label: 'Semestre',     value: '7mo semestre — Ing. de Software' },
   { label: 'Email',        value: 'jeancarlorincon08@gmail.com', href: 'mailto:jeancarlorincon08@gmail.com' },
-  { label: 'País',         value: 'Colombia 🇨🇴' },
+  { label: 'Inglés',       value: 'B2' },
+  { label: 'Ubicación',    value: 'Bogotá, Colombia 🇨🇴' },
   { label: 'Estado',       value: 'Disponible para proyectos', highlight: true },
 ]
 
@@ -14,29 +15,34 @@ const skills = [
   {
     category: 'Frontend',
     icon: '⬡',
-    items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'HTML / CSS'],
+    items: ['React', 'Next.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion', 'HTML / CSS'],
   },
   {
     category: 'Backend',
     icon: '⬡',
-    items: ['Node.js', 'Express', 'Python', 'FastAPI', 'REST APIs', 'JWT Auth'],
+    items: ['Node.js', 'Express', 'Python', 'FastAPI', 'WebSockets', 'JWT y Keycloak'],
   },
   {
     category: 'Bases de datos',
     icon: '⬡',
-    items: ['PostgreSQL', 'MySQL', 'Prisma ORM', 'SQL'],
+    items: ['PostgreSQL', 'Supabase', 'SQLite / Turso', 'MySQL', 'SQLAlchemy', 'Prisma ORM'],
+  },
+  {
+    category: 'IA y agentes',
+    icon: '⬡',
+    items: ['Claude', 'LangGraph', 'LiteLLM', 'Ollama', 'n8n', 'MCP'],
   },
   {
     category: 'Herramientas',
     icon: '⬡',
-    items: ['Docker', 'Git', 'GitHub', 'Postman', 'Netlify'],
+    items: ['Docker', 'Git', 'GitHub', 'GitHub Actions', 'Vercel', 'Netlify', 'Render'],
   },
 ]
 
 const stats = [
-  { value: '3+', label: 'Proyectos en producción' },
-  { value: '8vo', label: 'Semestre en curso' },
-  { value: '∞',  label: 'Café consumido' },
+  { value: '48', label: 'Cursos finalizados' },
+  { value: '338', label: 'Horas de formación' },
+  { value: 'B2', label: 'Nivel de inglés' },
 ]
 
 export default function About() {
@@ -52,9 +58,9 @@ export default function About() {
           </div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Un poco sobre Jean Carlo</h2>
           <p className="text-white/40 max-w-2xl mb-14 leading-relaxed">
-            Ingeniero de software con enfoque en desarrollo web full stack. Me apasiona
-            construir productos digitales que sean rápidos, accesibles y fáciles de mantener.
-            Siempre buscando aprender, iterar y entregar valor real.
+            Estudio Ingeniería de Software y soy técnico en contabilización de operaciones
+            comerciales y financieras del SENA. Trabajé en áreas administrativas y de bases de
+            datos, así que conozco de cerca los procesos que hoy automatizo.
           </p>
         </SectionReveal>
 
@@ -111,7 +117,18 @@ export default function About() {
 
             {/* Social links */}
             <SectionReveal delay={0.15}>
-              <div className="flex gap-3">
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href="https://www.linkedin.com/in/jean-carlo-rinc%C3%B3n-ochoa-a45486249/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg border border-white/8 text-white/40 hover:text-white hover:border-white/20 transition-all text-sm font-medium"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                  LinkedIn
+                </a>
                 <a
                   href="https://github.com/jcrincon11"
                   target="_blank"

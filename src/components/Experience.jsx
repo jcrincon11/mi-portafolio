@@ -2,15 +2,54 @@ import SectionReveal from './SectionReveal'
 
 const experiences = [
   {
-    type: 'work',
-    role: 'Full Stack Developer — Prácticas Laborales',
-    company: 'IDEXUD',
-    period: 'Abr 2026 — Jul 2026',
+    role: 'Desarrollo del sistema de Gestión de Parqueaderos',
+    company: 'MinTIC',
+    period: 'Nov 2026 — Actualidad',
     description:
-      'Diseño y desarrollo completo del sistema de pólizas e índices académicos universitarios durante las prácticas laborales. Implementación de arquitectura frontend con React, backend con Python/FastAPI, base de datos relacional con PostgreSQL, visualizaciones interactivas con Chart.js y despliegue en Netlify.',
-    tags: ['React', 'Python', 'FastAPI', 'PostgreSQL', 'Chart.js', 'Netlify'],
-    accent: '#7c3aed',
-    link: 'https://idexud-polizas.netlify.app/',
+      'Sistema web que reemplaza el Excel de asignación mensual y controla los ingresos por QR, con permisos por rol y auditoría de cambios.',
+    tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+    accent: '#00d4ff',
+    link: '#proyectos',
+  },
+  {
+    role: 'Full Stack Developer — Prácticas I y II',
+    company: 'IDEXUD · Universidad Distrital',
+    period: '2026',
+    description:
+      'Desarrollo completo del sistema de pólizas y cartera. En la segunda práctica agregué alertas de vencimiento, cobertura y riesgo por proyecto, siniestros, auditoría, cruce con SECOP II y un asistente de IA.',
+    tags: ['React', 'FastAPI', 'PostgreSQL', 'Keycloak', 'Docker'],
+    accent: '#a78bfa',
+    link: '#proyectos',
+  },
+  {
+    role: 'Contratista — Área administrativa',
+    company: 'IDEXUD · Universidad Distrital',
+    period: 'Ene 2026 — May 2026',
+    accent: '#a78bfa',
+  },
+  {
+    role: 'Contratista — Componente 2 asistencial',
+    company: 'IDEXUD · Universidad Distrital',
+    period: 'Mar 2025 — Nov 2025',
+    accent: '#a78bfa',
+  },
+  {
+    role: 'Asistente en el área de base de datos',
+    company: 'Fundación Manos Amigas por Colombia',
+    period: 'Ene 2023 — Ene 2024',
+    accent: '#22c55e',
+  },
+  {
+    role: 'Auxiliar administrativo en virtualidad',
+    company: 'El Maletín del Ejecutivo',
+    period: 'Oct 2021 — Dic 2022',
+    accent: '#f59e0b',
+  },
+  {
+    role: 'Aprendiz SENA — Contabilización y operaciones financieras',
+    company: 'Carnes Frías Italia S.A.S.',
+    period: '2021',
+    accent: '#f97316',
   },
 ]
 
@@ -18,8 +57,20 @@ const education = [
   {
     degree: 'Ingeniería de Software',
     institution: 'Universidad Manuela Beltrán',
-    period: 'Cursando 8vo semestre',
+    period: 'En curso · 7mo semestre',
     accent: '#00d4ff',
+  },
+  {
+    degree: 'Técnico en Contabilización de Operaciones Comerciales y Financieras',
+    institution: 'SENA',
+    period: '2021',
+    accent: '#22c55e',
+  },
+  {
+    degree: 'Bachiller académico',
+    institution: 'Institución Educativa Antonio Nariño, Mosquera',
+    period: '2019',
+    accent: '#f59e0b',
   },
 ]
 
@@ -36,8 +87,13 @@ const competencies = [
   },
   {
     title: 'Backend & APIs',
-    desc: 'Diseño e implementación de APIs REST robustas con Node.js y Python/FastAPI.',
+    desc: 'APIs REST con Python/FastAPI y Node.js, con autenticación, permisos por rol y pruebas.',
     icon: '⚙️',
+  },
+  {
+    title: 'Agentes de IA',
+    desc: 'Flujos de varios agentes con aprobación humana, modelos locales o en la nube y límites puestos por código.',
+    icon: '🤖',
   },
   {
     title: 'Base de datos',
@@ -70,11 +126,9 @@ function TimelineItem({ item, isLast }) {
           {item.link && (
             <a
               href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 ml-2 text-white/30 hover:text-white transition-colors text-xs"
             >
-              ↗ ver proyecto
+              ver proyecto
             </a>
           )}
         </p>

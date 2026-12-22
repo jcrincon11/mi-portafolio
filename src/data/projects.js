@@ -1,0 +1,91 @@
+/*
+ * mode: 'live'    -> la vista previa abre el sitio en un iframe
+ *       'gallery' -> la vista previa muestra capturas (sistemas internos o locales)
+ */
+const img = (file) => `/projects/${file}.webp`
+
+export const projects = [
+  {
+    id: 'parqueaderos',
+    name: 'Gestión de Parqueaderos',
+    tagline: 'MinTIC · Asignación mensual e ingreso por QR',
+    description:
+      'Reemplaza la edición manual de un Excel. Cada área diligencia solo sus plazas por un enlace único, la portería confirma ingresos y salidas por QR, y el sistema exporta la plantilla oficial con cada cambio auditado. En piloto con bicicletas.',
+    tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase', 'Vercel'],
+    accent: '#f59e0b',
+    status: 'Piloto',
+    mode: 'gallery',
+    href: 'https://parqueaderos-mintic.vercel.app',
+    images: [
+      { src: img('parqueaderos-ingreso'), caption: 'Registro de ingreso que se abre al escanear el QR de portería' },
+      { src: img('parqueaderos-login'), caption: 'Acceso con correo institucional y permisos por rol' },
+    ],
+  },
+  {
+    id: 'idexud',
+    name: 'IDEXUD Pólizas',
+    tagline: 'Universidad Distrital · Pólizas y cartera',
+    description:
+      'Avisa antes de que venza una póliza. Reúne cartera, siniestros, cobertura y riesgo por proyecto, cruza los contratos de SECOP II en un mapa y responde preguntas en español con un asistente de IA de solo lectura. 61 pruebas automáticas e integración continua.',
+    tags: ['React', 'FastAPI', 'PostgreSQL', 'Keycloak', 'Docker', 'IA'],
+    accent: '#a78bfa',
+    status: 'Prácticas',
+    mode: 'gallery',
+    images: [
+      { src: img('idexud-tablero'), caption: 'Tablero ejecutivo (modo demo, datos ficticios)' },
+      { src: img('idexud-polizas'), caption: 'Listado de pólizas (modo demo, datos ficticios)' },
+    ],
+  },
+  {
+    id: 'oficina',
+    name: 'Virtual Dev Office',
+    tagline: 'Oficina de agentes de IA',
+    description:
+      'Quince agentes con roles de un equipo de software llevan una idea desde el análisis hasta la entrega. Trabajan en seis salas isométricas, usan archivos, Git y pruebas reales en un espacio aislado, y se detienen en dos puntos para que una persona apruebe.',
+    tags: ['LangGraph', 'FastAPI', 'LiteLLM', 'Ollama', 'React', 'WebSockets'],
+    accent: '#ec4899',
+    status: 'Local',
+    mode: 'gallery',
+    images: [{ src: img('oficina'), caption: 'Las seis salas en modo simulación, a la espera de la aprobación final' }],
+  },
+  {
+    id: 'trader',
+    name: 'Claude Trader',
+    tagline: 'Agente de trading con dinero simulado',
+    description:
+      'El modelo propone y el código decide. Busca oportunidades, simula cada operación y la pasa por límites de riesgo, liquidez y eventos antes de comprar en una billetera de prueba. Incluye panel local, piloto automático y diario en Obsidian. No opera dinero real.',
+    tags: ['Python', 'Claude', 'FastAPI', 'Alpaca', 'Obsidian'],
+    accent: '#38bdf8',
+    status: 'Simulación',
+    mode: 'gallery',
+    images: [{ src: img('trader'), caption: 'Panel local: billetera de prueba, crecimiento y límites del día' }],
+  },
+  {
+    id: '931',
+    name: '931 Athletic Studio',
+    tagline: 'Tienda oficial · Running y gym',
+    description:
+      'Tienda de ropa de running y gym hecha en Bogotá. Tiene catálogo por línea y categoría, carrito, cuentas de usuario y pedidos, con la API validada y la base de datos en la nube.',
+    tags: ['Next.js', 'React', 'Prisma', 'Turso', 'NextAuth', 'Netlify'],
+    accent: '#ff4fa8',
+    status: 'En desarrollo',
+    mode: 'live',
+    href: 'https://931-athletic-studio.netlify.app/',
+    repo: 'https://github.com/jcrincon11/nivora-store',
+    images: [{ src: img('931'), caption: 'Imagen de marca de 931 Athletic Studio' }],
+  },
+  {
+    id: 'attle',
+    name: 'Attle Deportes',
+    tagline: 'Sitio web corporativo · Uniformes deportivos',
+    description:
+      'Sitio de una empresa colombiana de uniformes deportivos, con catálogo de productos, proceso de fabricación y cotizador en línea.',
+    tags: ['Next.js', 'Tailwind CSS', 'Framer Motion', 'Netlify'],
+    accent: '#f97316',
+    status: 'Producción',
+    mode: 'live',
+    href: 'https://attle-int-sas.netlify.app/',
+    repo: 'https://github.com/jcrincon11/attle-deportes',
+    images: [{ src: img('attle'), caption: 'Portada de Attle Deportes' }],
+  },
+]

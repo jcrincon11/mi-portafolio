@@ -10,7 +10,7 @@ const item = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 }
 
-const techStack = ['React', 'Node.js', 'TypeScript', 'Python', 'PostgreSQL', 'Docker']
+const techStack = ['React', 'Next.js', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'LangGraph', 'Docker']
 
 export default function Hero({ onContact }) {
   return (
@@ -31,7 +31,7 @@ export default function Hero({ onContact }) {
       {/* Glow orb */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-electric/5 blur-[120px] pointer-events-none" />
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-28 pb-20">
+      <div className="relative max-w-6xl mx-auto px-6 pt-28 pb-36">
         <motion.div
           variants={container}
           initial="hidden"
@@ -48,7 +48,7 @@ export default function Hero({ onContact }) {
 
           {/* Greeting */}
           <motion.p variants={item} className="text-white/40 text-lg mb-2 font-light">
-            Buenas tardes, soy
+            Hola, soy
           </motion.p>
 
           {/* Name */}
@@ -65,7 +65,7 @@ export default function Hero({ onContact }) {
             variants={item}
             className="text-xl md:text-2xl text-white/50 font-light mb-6 leading-relaxed"
           >
-            Ingeniero de Software &{' '}
+            Estudiante de Ingeniería de Software &{' '}
             <span className="text-white/80 font-medium">Full Stack Developer</span>
           </motion.h2>
 
@@ -74,8 +74,8 @@ export default function Hero({ onContact }) {
             variants={item}
             className="text-white/40 text-base md:text-lg max-w-xl leading-relaxed mb-10"
           >
-            Construyo aplicaciones web escalables y experiencias digitales que resuelven
-            problemas reales. Especializado en arquitecturas modernas con React, Node.js y cloud.
+            Convierto procesos manuales en sistemas web y agentes de IA. He construido
+            herramientas para el MinTIC y la Universidad Distrital con React, FastAPI y PostgreSQL.
           </motion.p>
 
           {/* CTAs */}
