@@ -78,6 +78,7 @@ export const projects = [
     accent: '#ef7d32',
     status: 'Local',
     mode: 'gallery',
+    repo: 'https://github.com/jcrincon11/agente-naranja',
     images: [
       { src: img('naranja'), caption: 'Dos facturas registradas desde el chat (portal de prueba, datos ficticios)' },
       { src: img('naranja-aprobacion'), caption: 'Modo con aprobación: se detiene antes de enviar' },
