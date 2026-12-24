@@ -69,6 +69,21 @@ export const projects = [
     ],
   },
   {
+    id: 'naranja',
+    name: 'Naranja',
+    tagline: 'Agente de IA que maneja el navegador',
+    description:
+      'Le pides una tarea repetitiva por chat y la hace en un Chrome real, con tus sesiones ya iniciadas. Lee la página, llena formularios, hace clic y comprueba el resultado mientras lo ves en vivo. No escribe contraseñas, y puede pedir aprobación antes de enviar, pagar o borrar.',
+    tags: ['Node.js', 'Claude Agent SDK', 'MCP', 'Playwright', 'WebSockets'],
+    accent: '#ef7d32',
+    status: 'Local',
+    mode: 'gallery',
+    images: [
+      { src: img('naranja'), caption: 'Dos facturas registradas desde el chat (portal de prueba, datos ficticios)' },
+      { src: img('naranja-aprobacion'), caption: 'Modo con aprobación: se detiene antes de enviar' },
+    ],
+  },
+  {
     id: 'oficina',
     name: 'Virtual Dev Office',
     tagline: 'Oficina de agentes de IA',
