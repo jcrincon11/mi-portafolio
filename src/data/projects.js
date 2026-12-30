@@ -92,8 +92,9 @@ export const projects = [
       'Recibe webhooks firmados, frena duplicados, reintenta los fallos y aparta en una Dead Letter Queue lo que no se pudo entregar, para corregirlo y reinyectarlo con auditoría. En la prueba de caída se mató el worker, quedaron 50 eventos en espera y al volver se entregaron los 50.',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker'],
     accent: '#5b7cfa',
-    status: 'Local',
-    mode: 'gallery',
+    status: 'Demo en línea',
+    mode: 'live',
+    href: 'https://webhook-replay-engine.up.railway.app/',
     repo: 'https://github.com/jcrincon11/webhook-replay-engine',
     images: [
       { src: img('replay-consola'), caption: 'Consola en vivo: un destino caído y sus eventos a salvo en la DLQ' },
