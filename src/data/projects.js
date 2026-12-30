@@ -85,6 +85,22 @@ export const projects = [
     ],
   },
   {
+    id: 'webhooks',
+    name: 'Webhook Replay Engine',
+    tagline: 'Integraciones que no pierden eventos',
+    description:
+      'Recibe webhooks firmados, frena duplicados, reintenta los fallos y aparta en una Dead Letter Queue lo que no se pudo entregar, para corregirlo y reinyectarlo con auditoría. En la prueba de caída se mató el worker, quedaron 50 eventos en espera y al volver se entregaron los 50.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker'],
+    accent: '#5b7cfa',
+    status: 'Local',
+    mode: 'gallery',
+    repo: 'https://github.com/jcrincon11/webhook-replay-engine',
+    images: [
+      { src: img('replay-consola'), caption: 'Consola en vivo: un destino caído y sus eventos a salvo en la DLQ' },
+      { src: img('replay-edicion'), caption: 'Corrección de un payload antes de reinyectarlo, con el original intacto' },
+    ],
+  },
+  {
     id: 'oficina',
     name: 'Virtual Dev Office',
     tagline: 'Oficina de agentes de IA',
